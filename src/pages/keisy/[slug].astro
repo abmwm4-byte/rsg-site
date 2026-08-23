@@ -231,3 +231,23 @@ const caseSchema = [
     });
   })();
 </script>
+
+<script is:inline define:vars={{ caseSlug: entry.id }}>
+  // Отслеживание чтения кейса: после 30 секунд на странице
+  (() => {
+    let engaged = false;
+    setTimeout(() => {
+      if (!engaged && document.visibilityState === 'visible') {
+        engaged = true;
+        fetch(`/api/online?case-read=${encodeURIComponent(caseSlug)}`, { method: 'GET' }).catch(() => {});
+      }
+    }, 30000);
+
+    // Отправляем при уходе со страницы, если ещё не отправили
+    addEventListener('pagehide', () => {
+      if (!engaged) {
+        navigator.sendBeacon(`/api/online?case-read=${encodeURIComponent(caseSlug)}`);
+      }
+    });
+  })();
+</script>

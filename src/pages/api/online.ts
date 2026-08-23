@@ -180,6 +180,23 @@ export const GET: APIRoute = async ({ request, clientAddress }) => {
       return json({ migrated: false, day, error: 'no agg or city' });
     }
 
+    // Чтение кейса — запись при >30 сек на странице кейса
+    const caseRead = params.get('case-read');
+    if (caseRead) {
+      const caseSlug = caseRead.slice(0, 100); // ограничим длину
+      const caseKey = `case-reads:${day}`;
+      const caseData = (await kv.get(caseKey, 'json')) as Record<string, number> | null ?? {};
+      caseData[caseSlug] = (caseData[caseSlug] ?? 0) + 1;
+      await kv.put(caseKey, JSON.stringify(caseData)); // бессрочно — история чтений
+
+      // Также записываем в общий счётчик для статистики
+      const totalKey = `case-reads-total:${day}`;
+      const total = parseInt((await kv.get(totalKey)) ?? '0', 10);
+      await kv.put(totalKey, String(total + 1));
+
+      return json({ ok: true, case: caseSlug });
+    }
+
     if (deviceOf(ua) === 'bot') {
       const total = parseInt((await kv.get(`uniq:${day}:_count`)) ?? '0', 10);
       return json({ online: Math.max(1, total) });
