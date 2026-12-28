@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { formatExampleCount } from '../../utils/formatExampleCount';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import MessengerButtons from '../../components/MessengerButtons.astro';
 import { site } from '../../data/site';
@@ -37,7 +38,7 @@ const breadcrumbSchema = {
 
 <SiteLayout
   title="Кейсы по ремонту генераторов — цены и сроки | RSG Group, Минск"
-  description={`Реальные кейсы ремонта генераторов: ${cases.length} ремонтов с ценами, сроками и фото. Замена щёток, подшипников, реле-регулятора, диодного моста. Гарантия 3 месяца.`}
+  description={`${formatExampleCount(cases.length)} ремонта генераторов в Минске с ценами, сроками и фото. Замена щёток, подшипников, реле-регулятора, диодного моста. Гарантия 3 месяца.`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
