@@ -10,6 +10,7 @@ const BRANDS: Brand[] = [
   { slug: 'volkswagen', name: 'Volkswagen', match: /volkswagen|\bvw\b/i },
   { slug: 'renault', name: 'Renault', match: /renault/i },
   { slug: 'peugeot', name: 'Peugeot', match: /peugeot/i },
+  { slug: 'citroen', name: 'Citroën', match: /citro[eë]n/i },
   { slug: 'ford', name: 'Ford', match: /ford/i },
   { slug: 'kia', name: 'Kia', match: /kia/i },
   { slug: 'hyundai', name: 'Hyundai', match: /hyundai/i },

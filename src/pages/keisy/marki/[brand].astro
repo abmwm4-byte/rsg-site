@@ -35,6 +35,8 @@ const prices = cases
 const minPrice = prices.length ? Math.min(...prices) : null;
 
 const brandText = brandTexts[brand.slug] ?? [];
+const plural = new Intl.PluralRules('ru').select(cases.length);
+const caseWord = plural === 'one' ? 'кейс' : plural === 'few' ? 'кейса' : 'кейсов';
 
 // Модели с 2+ кейсами — для ссылок на модельные страницы
 const modelCounts = new Map<string, { model: string; count: number }>();
@@ -63,7 +65,7 @@ const breadcrumbSchema = {
 
 <SiteLayout
   title={`Ремонт ${unitsText} ${brand.name} в Минске — кейсы и цены | RSG Group`}
-  description={`Ремонт ${unitsText} ${brand.name} в Минске: ${models.join(', ')}. ${cases.length} реальных кейсов с ценами и сроками${minPrice ? `, цены от ${minPrice} BYN` : ''}. Гарантия 3 месяца.`}
+  description={`Ремонт ${unitsText} ${brand.name} в Минске: ${models.join(', ')}. ${cases.length} ${caseWord} с фото и сроками ремонта${minPrice ? `, цены от ${minPrice} BYN` : ''}. Гарантия 3 месяца.`}
   ogImage={cases[0]?.data.photo ? `${site.url}${cases[0].data.photo}` : undefined}
 >
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
@@ -77,7 +79,7 @@ const breadcrumbSchema = {
         {models.length > 0 && <> Работали с: {models.join(', ')}.</>}
       </p>
       <div class="mt-6 flex flex-wrap gap-3 text-sm">
-        <span class="rounded-full bg-blue-50 px-4 py-2 font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">{cases.length} {cases.length === 1 ? 'кейс' : cases.length < 5 ? 'кейса' : 'кейсов'}</span>
+        <span class="rounded-full bg-blue-50 px-4 py-2 font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">{cases.length} {caseWord}</span>
         {minPrice && <span class="rounded-full bg-emerald-50 px-4 py-2 font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">цены от {minPrice} BYN</span>}
         <span class="rounded-full bg-amber-50 px-4 py-2 font-semibold text-amber-700 dark:bg-amber-950 dark:text-amber-300">гарантия 3 месяца</span>
       </div>
